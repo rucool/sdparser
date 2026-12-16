@@ -10,19 +10,28 @@ The dialog from each surfacing is written to a text file and contains informatio
 - Sensor values
 - Current waypoint
 
-This python package contains a single class [SurfaceDialogParser](). The parser currently contains 2 parser methods:
+This python package contains scripts to parse the data contained in these log files.
 
-1. __parse_dialog_file(dialog_file)__: Parses the dialog_file and returns a list of dictionaries with one entry per parsed
-    paragraph.
-2. __parse_dialog_sensors(dialog_file)__: Parses the dialog_file and returns a list of dictionaries with one entry per
-    sensor.
+## Installation
 
-In addition to these 2 methods, the instance also stores all information on the matches obtained by each regular expression.
-The regular expressions can be found in [Regex.py](). This information can be useful for debugging the regular expressions.
-See the [API documentation](https://github.com/rucool/sdparser/wiki/API) for details on the class, methods and properties.
-We've also included a [Cookbook](https://github.com/rucool/sdparser/wiki/cookbook) containing use cases.
+Clone the repository
 
-This package was written to parse glider surface dialog files and insert the parsed information into a database of your choosing.
-We are using MySQL. The table schema and the MySQL Workbench model are located in [/src/db]().
+`git clone https://github.com/rucool/sdparser.git`
 
-The resulting database is used to display the [RU-COOL Glider Deployments](https://marine.rutgers.edu/cool/data/gliders/deployments/).
+Change your current working directory to the location that you downloaded the repo
+
+`cd sdparser`
+
+Create conda environment from the included environment.yml file
+
+`conda env create -f environment.yml`
+
+Once the environment is done building, activate the environment
+
+`conda activate sdparser`
+
+Install the toolbox to the conda environment from the root directory of the sdparser toolbox
+
+`pip install .`
+
+The toolbox should now be installed to your conda environment
